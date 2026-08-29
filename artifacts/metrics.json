@@ -1,0 +1,128 @@
+{
+  "model_name": "LightGBM",
+  "best_hyperparameters": {
+    "subsample": 0.8,
+    "num_leaves": 31,
+    "n_estimators": 200,
+    "max_depth": 9,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.8
+  },
+  "dataset_summary": {
+    "total_samples": 120000,
+    "train_samples": 96000,
+    "test_samples": 24000,
+    "fraud_samples": 3856,
+    "fraud_rate_pct": 3.21
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression (Baseline)",
+      "cv_pr_auc_mean": 0.22658614032919364,
+      "cv_pr_auc_std": 0.01554657152113633,
+      "cv_roc_auc_mean": 0.8381858569433678,
+      "cv_f1_mean": 0.19159696931709924,
+      "cv_recall_mean": 0.7260940032414911,
+      "cv_precision_mean": 0.11036003714589629,
+      "cv_accuracy_mean": 0.8030729166666667
+    },
+    {
+      "model": "Decision Tree",
+      "cv_pr_auc_mean": 0.19089986905773643,
+      "cv_pr_auc_std": 0.004950821873324941,
+      "cv_roc_auc_mean": 0.7937459177193634,
+      "cv_f1_mean": 0.17695115572421533,
+      "cv_recall_mean": 0.7160453808752025,
+      "cv_precision_mean": 0.10101671157783168,
+      "cv_accuracy_mean": 0.7854479166666668
+    },
+    {
+      "model": "Random Forest",
+      "cv_pr_auc_mean": 0.24466374995198725,
+      "cv_pr_auc_std": 0.013449001577997699,
+      "cv_roc_auc_mean": 0.8413774427072163,
+      "cv_f1_mean": 0.21956907428187575,
+      "cv_recall_mean": 0.6703403565640195,
+      "cv_precision_mean": 0.13129338801664486,
+      "cv_accuracy_mean": 0.8468125000000001
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_pr_auc_mean": 0.23877267342476904,
+      "cv_pr_auc_std": 0.008608653235592517,
+      "cv_roc_auc_mean": 0.8468434622152955,
+      "cv_f1_mean": 0.16774456190315148,
+      "cv_recall_mean": 0.10275526742301459,
+      "cv_precision_mean": 0.45855651625616883,
+      "cv_accuracy_mean": 0.9672395833333333
+    },
+    {
+      "model": "LightGBM",
+      "cv_pr_auc_mean": 0.25235348838726757,
+      "cv_pr_auc_std": 0.01357655667227006,
+      "cv_roc_auc_mean": 0.8365701525182345,
+      "cv_f1_mean": 0.2168627693795389,
+      "cv_recall_mean": 0.6696920583468395,
+      "cv_precision_mean": 0.12938255233071005,
+      "cv_accuracy_mean": 0.8445208333333334
+    }
+  ],
+  "test_metrics_default_threshold": {
+    "accuracy": 0.8272,
+    "precision": 0.1242,
+    "recall": 0.7237,
+    "f1": 0.212,
+    "true_positives": 558,
+    "false_positives": 3935,
+    "true_negatives": 19294,
+    "false_negatives": 213,
+    "total_samples": 24000,
+    "fraud_cases": 771,
+    "legit_cases": 23229,
+    "false_positive_rate": 0.1694,
+    "false_negative_rate": 0.2763,
+    "roc_auc": 0.8421,
+    "pr_auc": 0.2841
+  },
+  "test_metrics_optimal_threshold": {
+    "accuracy": 0.8272,
+    "precision": 0.1242,
+    "recall": 0.7237,
+    "f1": 0.212,
+    "true_positives": 558,
+    "false_positives": 3935,
+    "true_negatives": 19294,
+    "false_negatives": 213,
+    "total_samples": 24000,
+    "fraud_cases": 771,
+    "legit_cases": 23229,
+    "false_positive_rate": 0.1694,
+    "false_negative_rate": 0.2763,
+    "roc_auc": 0.8421,
+    "pr_auc": 0.2841
+  },
+  "optimal_threshold_details": {
+    "optimal_threshold": 0.5,
+    "strategy": "cost_minimization",
+    "reason": "Minimizes total expected financial losses (False Positive review cost + False Negative fraud losses)",
+    "precision": 0.1242,
+    "recall": 0.7237,
+    "f1": 0.212,
+    "false_positives": 3935,
+    "false_negatives": 213,
+    "fraud_detected_pct": 72.37,
+    "total_financial_cost": 133575.0
+  },
+  "f1_optimal_threshold_details": {
+    "optimal_threshold": 0.85,
+    "strategy": "f1_maximization",
+    "reason": "Maximizes harmonic mean of Precision and Recall (F1 score)",
+    "precision": 0.3408,
+    "recall": 0.3139,
+    "f1": 0.3268,
+    "false_positives": 468,
+    "false_negatives": 529,
+    "fraud_detected_pct": 31.39,
+    "total_financial_cost": 192170.0
+  }
+}
